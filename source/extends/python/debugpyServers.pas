@@ -112,11 +112,11 @@ type
   private
   protected
     function GetIsRuning: Boolean; override;
-    function CreateListener: TmnListener; override;
+    function DoCreateListener: TmnListener; override;
     procedure WatchAdded; override;
     procedure BreakPointAdded; override;
   public
-    constructor Create;
+    constructor Create; override;
     destructor Destroy; override;
   published
   end;
@@ -401,7 +401,7 @@ end;
 
 { TdebugpySocketServer }
 
-function TdebugpyServer.CreateListener: TmnListener;
+function TdebugpyServer.DoCreateListener: TmnListener;
 begin
   Result := TdebugpyListener.Create;
 end;

@@ -467,7 +467,7 @@ type
     FKey: string;
   protected
     function GetIsRuning: Boolean; virtual;
-    function CreateListener: TmnListener; override;
+    function DoCreateListener: TmnListener; override;
     procedure DoChanged(vListener: TmnListener); override;
     procedure DoStart; override;
     procedure DoBeforeOpen; override;
@@ -476,7 +476,7 @@ type
     procedure BreakPointAdded; virtual;
     property Queue: TDebugServerQueue read FQueue;
   public
-    constructor Create;
+    constructor Create; override;
     destructor Destroy; override;
     procedure Resume;
     procedure AddAction(vAction: TDebugServerAction); overload;
@@ -1418,7 +1418,7 @@ begin
   Result := RunCount > 0;
 end;
 
-function TDebugServer.CreateListener: TmnListener;
+function TDebugServer.DoCreateListener: TmnListener;
 begin
   Result := TDebugListener.Create;
 end;
@@ -1458,7 +1458,7 @@ end;
 
 constructor TDebugServer.Create;
 begin
-  inherited Create;
+  inherited;
   FQueue := TDebugServerQueue.Create(True);
   FStackDepth := 10;
   FBreakOnFirstLine := False;

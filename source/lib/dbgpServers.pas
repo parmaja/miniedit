@@ -273,11 +273,11 @@ type
   private
   protected
     function GetIsRuning: Boolean; override;
-    function CreateListener: TmnListener; override;
+    function DoCreateListener: TmnListener; override;
     procedure WatchAdded; override;
     procedure BreakPointAdded; override;
   public
-    constructor Create;
+    constructor Create; override;
     destructor Destroy; override;
   published
   end;
@@ -518,7 +518,7 @@ end;
 
 { TdbgpSocketServer }
 
-function TdbgpServer.CreateListener: TmnListener;
+function TdbgpServer.DoCreateListener: TmnListener;
 begin
   Result := TdbgpListener.Create;
 end;

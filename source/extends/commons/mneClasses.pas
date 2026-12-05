@@ -466,6 +466,6 @@ initialization
     Groups.Add(TYamlConfigFile, 'yaml', 'YAML', TYamlFileCategory, ['.yaml'], [fgkAssociated, fgkBrowsable]);
 
     Categories.Add(TJSON5FileCategory.Create(DefaultProject.Tendency, 'json5', 'JSON5'));
-    Groups.Add(TJSON5ConfigFile, 'json5', 'JSON5', TJSON5FileCategory, ['.json', '.json5', '.json5+'], [fgkAssociated, fgkBrowsable]);
+    Groups.Add(TJSON5ConfigFile, 'json5', 'JSON5', TJSON5FileCategory, ['.json', '.jsonc', '.json5', '.json5+'], [fgkAssociated, fgkBrowsable]);
   end;
 end.
