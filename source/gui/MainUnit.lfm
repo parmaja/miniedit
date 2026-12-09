@@ -69,13 +69,13 @@ object MainForm: TMainForm
         Action = SaveAllAct
       end
       object RunBtn: TToolButton
-        Left = 788
+        Left = 797
         Top = 0
         Action = DBGRunAct
       end
       object ToolButton7: TToolButton
         Left = 301
-        Height = 8
+        Height = 23
         Top = 0
         Caption = 'ToolButton7'
         ImageIndex = 28
@@ -95,29 +95,29 @@ object MainForm: TMainForm
         Style = tbsCheck
       end
       object ToolButton8: TToolButton
-        Left = 464
-        Height = 8
+        Left = 472
+        Height = 23
         Top = 0
         Caption = 'ToolButton8'
         ImageIndex = 28
         Style = tbsSeparator
       end
       object MainFileBtn: TToolButton
-        Left = 863
+        Left = 872
         Top = 0
         Action = MainFileAct
         AutoSize = True
         PopupMenu = MainFilePopupMnu
       end
       object ToolButton3: TToolButton
-        Left = 630
+        Left = 638
         Top = 0
         Action = DBGDebugModeAct
         Style = tbsCheck
       end
       object ToolButton9: TToolButton
-        Left = 622
-        Height = 8
+        Left = 630
+        Height = 23
         Top = 0
         Caption = 'DBSeparator'
         ImageIndex = 28
@@ -125,29 +125,29 @@ object MainForm: TMainForm
         Visible = False
       end
       object DBCommitBtn: TToolButton
-        Left = 472
+        Left = 480
         Top = 0
         Action = DBCommitAct
         Style = tbsCheck
         Visible = False
       end
       object DBRollbackBtn: TToolButton
-        Left = 547
+        Left = 555
         Top = 0
         Action = DBRollbackAct
         Style = tbsCheck
         Visible = False
       end
       object ToolButton4: TToolButton
-        Left = 705
+        Left = 713
         Top = 0
         Action = DBGRunConsoleAct
         Caption = 'Console'
         Style = tbsCheck
       end
       object ToolButton10: TToolButton
-        Left = 780
-        Height = 8
+        Left = 789
+        Height = 23
         Top = 0
         Caption = 'ToolButton10'
         ImageIndex = 28
@@ -181,7 +181,7 @@ object MainForm: TMainForm
       OnClick = EditorsPnlClick
       object FileTabs: TntvTabSet
         Left = 0
-        Height = 25
+        Height = 27
         Top = 0
         Width = 811
         AutoSize = True
@@ -381,36 +381,36 @@ object MainForm: TMainForm
       TabOrder = 0
       object DatabasePnl: TntvPanel
         Left = 3
-        Height = 283
-        Top = 23
+        Height = 281
+        Top = 25
         Width = 255
         Align = alClient
         Visible = False
       end
       object ProjectPnl: TntvPanel
         Left = 3
-        Height = 283
-        Top = 23
+        Height = 281
+        Top = 25
         Width = 255
         Align = alClient
       end
       object FolderPnl: TPanel
         Left = 3
-        Height = 283
-        Top = 23
+        Height = 281
+        Top = 25
         Width = 255
         Align = alClient
         BevelOuter = bvNone
         Caption = 'FolderPnl'
         ChildSizing.HorizontalSpacing = 3
         ChildSizing.VerticalSpacing = 3
-        ClientHeight = 283
+        ClientHeight = 281
         ClientWidth = 255
         ParentBackground = False
         TabOrder = 0
         object FileList: TListView
           Left = 0
-          Height = 231
+          Height = 223
           Top = 24
           Width = 255
           Align = alClient
@@ -435,23 +435,22 @@ object MainForm: TMainForm
         end
         object Panel1: TPanel
           Left = 0
-          Height = 25
-          Top = 258
+          Height = 31
+          Top = 250
           Width = 255
           Align = alBottom
           BevelOuter = bvNone
-          ClientHeight = 25
+          ClientHeight = 31
           ClientWidth = 255
           ParentBackground = False
           TabOrder = 1
           object FilesFilterEdit: TEdit
             Left = 2
-            Height = 21
+            Height = 27
             Top = 2
             Width = 230
             Align = alClient
             BorderSpacing.Around = 2
-            BorderStyle = bsNone
             Color = clWindow
             TabOrder = 0
             TextHint = 'Files filter'
@@ -464,7 +463,7 @@ object MainForm: TMainForm
             AnchorSideBottom.Control = BugSignBtn
             AnchorSideBottom.Side = asrBottom
             Left = 234
-            Height = 25
+            Height = 31
             Hint = 'Clear files filter'
             Top = 0
             Width = 21
@@ -574,8 +573,8 @@ object MainForm: TMainForm
       TabOrder = 0
       inline LogEdit: TSynEdit
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         Constraints.MinHeight = 60
@@ -1099,6 +1098,10 @@ object MainForm: TMainForm
         SelectedColor.ForePriority = 50
         SelectedColor.BackPriority = 50
         SelectedColor.FramePriority = 50
+        SelectedColor.BoldPriority = 0
+        SelectedColor.ItalicPriority = 0
+        SelectedColor.UnderlinePriority = 0
+        SelectedColor.StrikeOutPriority = 0
         SelectedColor.ExtendPastEol = True
         IncrementColor.ExtendPastEol = False
         BracketHighlightStyle = sbhsBoth
@@ -1130,8 +1133,8 @@ object MainForm: TMainForm
       end
       object CallStackGrid: TStringGrid
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         ColCount = 3
@@ -1170,8 +1173,8 @@ object MainForm: TMainForm
       end
       object WatchesGrid: TStringGrid
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         ColCount = 4
@@ -1215,8 +1218,8 @@ object MainForm: TMainForm
       end
       object SearchGrid: TStringGrid
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         ColCount = 4
@@ -1256,8 +1259,8 @@ object MainForm: TMainForm
       end
       object MessagesGrid: TStringGrid
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         DefaultRowHeight = 23
@@ -1300,8 +1303,8 @@ object MainForm: TMainForm
       end
       inline OutputEdit: TSynEdit
         Left = 1
-        Height = 151
-        Top = 21
+        Height = 149
+        Top = 23
         Width = 1078
         Align = alClient
         Constraints.MinHeight = 60
@@ -1830,6 +1833,10 @@ object MainForm: TMainForm
         SelectedColor.ForePriority = 50
         SelectedColor.BackPriority = 50
         SelectedColor.FramePriority = 50
+        SelectedColor.BoldPriority = 0
+        SelectedColor.ItalicPriority = 0
+        SelectedColor.UnderlinePriority = 0
+        SelectedColor.StrikeOutPriority = 0
         SelectedColor.ExtendPastEol = True
         IncrementColor.ExtendPastEol = False
         BracketHighlightStyle = sbhsBoth

@@ -16,7 +16,7 @@ uses
   Registry, EditorEngine, mnXMLRttiProfile, mnXMLUtils,
   SynEditTypes, SynCompletion, SynHighlighterHashEntries, EditorProfiles,
   SynHighlighterXML, mnSynHighlighterApache, mnSynHighlighterConfig, SynHighlighterINI,
-  mnSynHighlighterJSON5, SynHighlighterPython;
+  mnSynHighlighterJSON5, mnSynHighlighterMarkdown, SynHighlighterPython;
 
 type
 
@@ -338,11 +338,28 @@ end;
 
 function TMDFileCategory.CreateHighlighter: TSynCustomHighlighter;
 begin
-  Result := nil;
+  Result := TmnSynMarkdownSyn.Create(nil);
 end;
 
 procedure TMDFileCategory.InitMappers;
 begin
+  with Highlighter as TmnSynMarkdownSyn do
+  begin
+    Mapper.Add(WhitespaceAttri, attDefault);
+    Mapper.Add(CommentAttri, attComment);
+    Mapper.Add(DocumentAttri, attDocument);
+    Mapper.Add(TextAttri, attText);
+    Mapper.Add(ProcessorAttri, attDirective);
+    Mapper.Add(ValueAttri, attDataValue);
+    Mapper.Add(IdentifierAttri, attIdentifier);
+    Mapper.Add(NumberAttri, attNumber);
+    Mapper.Add(StringAttri, attQuotedString);
+    Mapper.Add(SymbolAttri, attSymbol);
+    Mapper.Add(KeywordAttri, attKeyword);
+    Mapper.Add(FunctionAttri, attCommon);
+    Mapper.Add(TypeAttri, attDataType);
+    Mapper.Add(VariableAttri, attVariable);
+  end;
 end;
 
 { TCFGFileCategory }

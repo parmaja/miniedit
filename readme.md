@@ -45,6 +45,7 @@ if you are editing multiple files, e.g. Python, PHP it can run this files into c
  | CMD, Bat		| run			| cmd.exe		|
  | sh 			| run			| sh			|
  | csv 			| show			| 				|
+ | Markdown 	| show			|				|
 
 ### Disadvantages
 
