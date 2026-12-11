@@ -282,7 +282,7 @@ end;
 
 procedure TLuaTendency.Created;
 begin
-  FCapabilities := [capDebug, capTrace, capDebugServer, capExecute, capCompile, capLint];
+  FCapabilities := [capDebug, capEval, capTrace, capDebugServer, capExecute, capCompile, capLint];
   FHaveOptions := True;
   Title := 'Lua Lang';
   FDescription := 'Lua Files, *.lua';

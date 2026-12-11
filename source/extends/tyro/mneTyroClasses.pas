@@ -92,7 +92,7 @@ end;
 
 procedure TTyroTendency.Created;
 begin
-  FCapabilities := [capExecute, capDebug, capTrace, capCompile, capLink];
+  FCapabilities := [capExecute, capDebug, capEval, capTrace, capCompile, capLink];
   FHaveOptions := True;
   FName := 'Tyro';
   FTitle := 'Tyro project';
