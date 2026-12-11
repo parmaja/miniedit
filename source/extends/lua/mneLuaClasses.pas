@@ -74,7 +74,8 @@ type
 implementation
 
 uses
-  {lua53,}IniFiles, mnStreams, mnUtils, mnSynHighlighterMultiProc, SynEditStrConst, mneLuaProjectFrames;
+  {lua53,}IniFiles, mnStreams, mnUtils, mnSynHighlighterMultiProc, SynEditStrConst, mneLuaProjectFrames,
+  dbgpServers;
 
 { TDProject }
 
@@ -183,7 +184,12 @@ begin
     if RunOptions.Require <> '' then
         aRunItem.Info.Run.AddParam('-l '+ RunOptions.Require);
     if rnaDebug in Info.Actions then
+    begin
+      if Pos('tyro', LowerCase(Info.Command)) > 0 then
+        aRunItem.Info.Run.AddParam('-debug') //tyro's DBGp client connects back to the editor listener
+      else
         aRunItem.Info.Run.AddParam('-e '+ '"require(''mobdebug'').start()"'); //using mobdebug
+    end;
 
     aRunItem.Info.Run.Command := Info.Command;
     if Info.Command = '' then
@@ -255,7 +261,9 @@ end;
 
 function TLuaTendency.CreateDebugger: TEditorDebugger;
 begin
-  Result := nil;
+  { DBGp listener on port 9000; tyro connects back as the debuggee when run
+    with -debug (see DoRun). Same model as the PHP/xdebug tendency. }
+  Result := TdbgpDebugger.Create;
 end;
 
 function TLuaTendency.CreateProjectOptions: TEditorProjectOptions;
