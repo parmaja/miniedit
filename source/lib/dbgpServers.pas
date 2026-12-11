@@ -251,10 +251,20 @@ type
 
   TdbgpConnection = class(TDebugConnection)
   private
-  public
+    { Debuggee <message> texts waiting to be delivered. Both PostMessage (writer)
+      and DeliverMessage (reader, run on this same thread via the sync queue)
+      touch it, so no lock is needed. }
+    FMessages: TStringList;
   protected
     procedure Prepare; override;
+    { Runs on this thread (via Synchronize): flush every staged debug message
+      into the editor's message/log list. }
+    procedure DeliverMessage;
   public
+    destructor Destroy; override;
+    { Worker-thread entry point used by ReadRespond when the debuggee sends an
+      unsolicited <message> packet: stage the text and hand it to the sync queue. }
+    procedure PostMessage(const AText: string);
   published
   end;
 
@@ -384,9 +394,15 @@ var
   aMatched: boolean;
 begin
   Result := nil;
-  Connection.Stream.ReadUntil(#0, true, s, aMatched);
-  if Connection.Connected and aMatched and (S <> '') then
+  { The debuggee may push unsolicited <message> packets (tyro's debug.log) ahead
+    of, or between, command responses. Drain each one into the message list and
+    keep reading until a real <response> arrives (or the connection drops), so a
+    message never shifts the command/response pairing. }
+  while Connection.Connected do
   begin
+    Connection.Stream.ReadUntil(#0, true, s, aMatched);
+    if not (Connection.Connected and aMatched and (s <> '')) then
+      Exit;
     Result := TDebugCommandRespond.Create;
     Connection.Stream.ReadUntil(#0, true, s, aMatched);
     s := Trim(s);
@@ -402,6 +418,15 @@ begin
     finally
       Reader.Free;
     end;
+    if (Result.Root <> nil) and SameText(Result.Root.Name, 'message') then
+    begin
+      if Connection is TdbgpConnection then
+        TdbgpConnection(Connection).PostMessage(Result.Root.Value);
+      Result.Free;
+      Result := nil;
+      Continue;
+    end;
+    Exit;
   end;
 end;
 
@@ -601,6 +626,35 @@ begin
     Queue.Add(TdbgpGetWatches.Create);
     Queue.Add(TdbgpGetCurrent.Create);
   end;
+end;
+
+{ Stage a debuggee <message> and hand it to this thread's sync queue. Same
+  Synchronize pattern TdbgpGetCurrent uses for ShowFile. DeliverMessage runs on
+  this same thread, so FMessages needs no lock. }
+procedure TdbgpConnection.PostMessage(const AText: string);
+begin
+  if FMessages = nil then
+    FMessages := TStringList.Create;
+  FMessages.Add(AText);
+  Synchronize(Self, @DeliverMessage);
+end;
+
+procedure TdbgpConnection.DeliverMessage;
+var
+  i: Integer;
+begin
+  if FMessages = nil then
+    Exit;
+  for i := 0 to FMessages.Count - 1 do
+    if FMessages[i] <> '' then
+      Engine.SendLog(FMessages[i]);
+  FMessages.Clear;
+end;
+
+destructor TdbgpConnection.Destroy;
+begin
+  FreeAndNil(FMessages);
+  inherited;
 end;
 
 { TdbgpListener }
