@@ -57,7 +57,7 @@ type
 implementation
 
 uses
-  IniFiles, mnStreams, mnUtils, mneTyroProjectFrames;
+  IniFiles, mnStreams, mnUtils, mneTyroProjectFrames, dbgpServers;
 
 { TTyroProjectOptions }
 
@@ -80,7 +80,9 @@ end;
 
 function TTyroTendency.CreateDebugger: TEditorDebugger;
 begin
-  Result := TGDBDebug.Create;
+  { DBGp listener on port 9000; tyro connects back as the debuggee when run
+    with -debug (see DoRun). }
+  Result := TdbgpDebugger.Create;
 end;
 
 function TTyroTendency.CreateProjectOptions: TEditorProjectOptions;
@@ -117,6 +119,8 @@ begin
     aRunItem.Info.StatusMessage := 'Runing ' + Info.MainFile;
     if RunOptions.Require <> '' then
         aRunItem.Info.Run.AddParam('-l '+ RunOptions.Require);
+    if rnaDebug in Info.Actions then
+      aRunItem.Info.Run.AddParam('-debug'); //tyro's DBGp client connects back to the editor listener
 
     aRunItem.Info.Run.Command := Info.Command;
     if Info.Command = '' then
